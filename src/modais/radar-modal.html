@@ -1,0 +1,42 @@
+<!-- MODAL 1: BLUETOOTH VISUAL RADAR SCANNER -->
+<div class="modal-overlay" id="radarModal">
+    <div class="radar-modal-box">
+        <div class="modal-header">
+            <h3>Localizador da Faixa Esportiva</h3>
+            <button class="close-modal-btn" onclick="closeRadarModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="loading-state-viewport" id="searchLoadingBox">
+            <div class="spinner-core"></div>
+            <div class="spinner-center-icon">
+                <i data-lucide="bluetooth" class="spinner-bt-icon"></i>
+            </div>
+        </div>
+
+        <p class="radar-status-msg" id="radarStatusMsg">Varrendo frequências Bluetooth Low Energy...</p>
+
+        <div class="discovered-card" id="discoveredCard" style="display: none;">
+            <div class="disc-left">
+                <img src="assets/antsound_headband.jpg" alt="Faixa Esportiva Encontrada" class="disc-thumb">
+                <div class="disc-texts">
+                    <h4>Faixa AntSound Pro</h4>
+                    <span class="disc-tech">Microprocessador IA Cortex-S1</span>
+                    <span class="disc-signal"><i data-lucide="wifi"></i> Sinal: Excelente (-42 dBm)</span>
+                </div>
+            </div>
+            <button type="button" class="btn-pair-device" id="btnPairDevice" onclick="connectDiscoveredDevice()">
+                <span>CONECTAR</span>
+                <i data-lucide="check"></i>
+            </button>
+        </div>
+
+        <div class="connecting-progress" id="connectingProgress" style="display: none;">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="connectProgressBar"></div>
+            </div>
+            <span class="progress-step-text" id="connectProgressText">Sincronizando com microprocessador...</span>
+        </div>
+    </div>
+</div>

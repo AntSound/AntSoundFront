@@ -1,0 +1,78 @@
+<!-- TAB 3: AJUSTES (CONFIGURAÇÕES DO HARDWARE & IA) -->
+<div class="tab-view" id="tabAjustes">
+    <header class="app-header-simple">
+        <h2>Ajustes & Calibração</h2>
+        <p>Personalização do hardware e processamento</p>
+    </header>
+
+    <div class="content-scrollable">
+        <div class="settings-group">
+            <span class="group-title">MICROPROCESSADOR & CONECTIVIDADE</span>
+
+            <div class="settings-row" onclick="triggerFirmwareCheck()">
+                <div class="setting-info">
+                    <h4>Firmware do Microprocessador</h4>
+                    <p>Versão Neural v2.4.1 (Atualizada)</p>
+                </div>
+                <span class="badge-accent">Verificar</span>
+            </div>
+
+            <div class="settings-row">
+                <div class="setting-info">
+                    <h4>Modo de Baixa Latência (Gaming/Música)</h4>
+                    <p>Prioriza resposta de áudio imediata (&lt;1ms)</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="settings-row">
+                <div class="setting-info">
+                    <h4>Calibração Auditiva do Usuário</h4>
+                    <p>Mapeamento de curvas de sensibilidade</p>
+                </div>
+                <i data-lucide="chevron-right" class="chevron-icon"></i>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <span class="group-title">SEGURANÇA & BATERIA</span>
+
+            <div class="settings-row">
+                <div class="setting-info">
+                    <h4>Alerta de Picos Sonoros Perigosos</h4>
+                    <p>Amortecimento instantâneo em sons &gt; 90 dB</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="settings-row">
+                <div class="setting-info">
+                    <h4>Economia de Energia Inteligente</h4>
+                    <p>Entra em repouso ao remover do ouvido</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <span class="group-title">APLICATIVO & ATALHO</span>
+
+            <div class="settings-row" onclick="triggerPwaInstall()">
+                <div class="setting-info">
+                    <h4>Instalar Atalho na Tela Inicial</h4>
+                    <p>Usar como aplicativo nativo em tela cheia</p>
+                </div>
+                <span class="badge-accent"><i data-lucide="download" style="width:13px;height:13px;"></i> Instalar</span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+<!-- MODAL 2: ADICIONAR NOVO SOM PARA FILTRAGEM -->
+<div class="modal-overlay" id="addSoundModal">
+    <div class="custom-sound-modal-box">
+        <div class="modal-header">
+            <div class="modal-title-wrap">
+                <i data-lucide="plus-circle" class="modal-header-icon"></i>
+                <h3>Adicionar Novo Som à IA</h3>
+            </div>
+            <button class="close-modal-btn" onclick="closeAddSoundModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="modal-subtitle">
+            Personalize a faixa esportiva ensinando a IA a identificar e tratar um som específico do seu ambiente.
+        </p>
+
+        <form id="formAddCustomSound" onsubmit="handleSaveCustomSound(event)">
+            <div class="input-group">
+                <label for="customSoundName">Nome do Som ou Ruído</label>
+                <div class="input-wrapper">
+                    <i data-lucide="mic" class="input-icon"></i>
+                    <input type="text" id="customSoundName" placeholder="Ex: Apito de Juiz, Música de Academia..." required>
+                </div>
+            </div>
+
+            <div class="sound-suggestions-box">
+                <span class="suggestions-label">Sugestões rápidas para esportes:</span>
+                <div class="suggestions-chips">
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Apito de Juiz')">⚽ Apito de Juiz</button>
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Campainha de Bike')">🔔 Campainha de Bike</button>
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Impacto de Halteres')">🏋️ Impacto de Halteres</button>
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Voz do Treinador')">📢 Voz de Treinador</button>
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Latidos de Cães')">🐕 Latidos de Cães</button>
+                    <button type="button" class="sug-chip" onclick="fillSoundSuggestion('Música de Ginásio')">🎵 Som Alto de Ginásio</button>
+                </div>
+            </div>
+
+            <div class="sound-action-choice-group">
+                <label class="action-choice-label">O que a IA deve fazer com este som?</label>
+                <div class="action-buttons-row">
+                    <button type="button" class="action-choice-btn active-block" id="btnActionBlock" onclick="chooseSoundAction('block')">
+                        <i data-lucide="volume-x"></i>
+                        <div class="action-btn-texts">
+                            <span class="action-btn-title">Bloquear (Filtrar)</span>
+                            <span class="action-btn-sub">A faixa abafa e suprime o ruído</span>
+                        </div>
+                    </button>
+                    <button type="button" class="action-choice-btn" id="btnActionPass" onclick="chooseSoundAction('pass')">
+                        <i data-lucide="volume-2"></i>
+                        <div class="action-btn-texts">
+                            <span class="action-btn-title">Permitir (Passar)</span>
+                            <span class="action-btn-sub">A faixa deixa passar com clareza</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="slider-label-row">
+                    <label for="customSoundSensitivity">Sensibilidade de Detecção da IA</label>
+                    <span id="sensitivityValText" class="sensitivity-val">85%</span>
+                </div>
+                <input type="range" min="30" max="100" value="85" id="customSoundSensitivity" class="custom-range" oninput="document.getElementById('sensitivityValText').textContent = this.value + '%'">
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 14px; width: 100%;">
+                <i data-lucide="sparkles"></i>
+                <span>CADASTRAR SOM NA IA DA FAIXA</span>
+            </button>
+        </form>
+    </div>
+</div>

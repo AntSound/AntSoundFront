@@ -1,0 +1,271 @@
+<!-- TAB 1: HOME (THE CORE DASHBOARD) -->
+<div class="tab-view active" id="tabHome">
+    <!-- User Header -->
+    <header class="app-header">
+        <div class="user-profile-badge">
+            <div class="avatar-ring">
+                <span class="avatar-initials" id="headerInitials">JS</span>
+            </div>
+            <div class="user-greeting">
+                <span class="greeting-sub">Olá,</span>
+                <h1 class="greeting-name" id="headerUserName">João Silva</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-scrollable">
+        <!-- HARDWARE CONNECTION STATE CARD -->
+        <!-- State A: Desconectado -->
+        <div class="device-card state-disconnected" id="cardDisconnected">
+            <div class="disc-top">
+                <div class="disc-icon-pulse">
+                    <i data-lucide="bluetooth-off" class="disc-icon"></i>
+                </div>
+                <div class="disc-info">
+                    <h3>Nenhuma Faixa Conectada</h3>
+                    <p>A faixa esportiva com IA está aguardando conexão sem fio.</p>
+                </div>
+            </div>
+
+            <button type="button" class="btn-connect-radar" id="openScannerBtn" onclick="openRadarModal()">
+                <span class="radar-ping"></span>
+                <i data-lucide="search" class="search-icon"></i>
+                <span>BUSCAR & CONECTAR FAIXA ESPORTIVA</span>
+            </button>
+        </div>
+
+        <!-- State B: Conectado -->
+        <div class="device-card state-connected" id="cardConnected" style="display: none;">
+            <div class="device-meta">
+                <div class="device-title-wrap">
+                    <h3 class="device-name">Faixa AntSound Pro</h3>
+                    <div class="connection-status">
+                        <span class="live-dot pulse"></span>
+                        <span class="status-label">Conectada</span>
+                    </div>
+                </div>
+                <div class="battery-block">
+                    <div class="battery-top-row">
+                        <span class="battery-percent" id="batteryPercentText">84%</span>
+                        <i data-lucide="battery-charging" class="battery-icon"></i>
+                    </div>
+                    <span class="battery-caption">Bateria da Faixa • ~18h restantes</span>
+                </div>
+            </div>
+
+            <div class="device-hw-specs">
+                <div class="hw-specs-top-row">
+                    <div class="hw-chip">
+                        <i data-lucide="cpu"></i>
+                        <span>Microprocessador Neural na Faixa</span>
+                    </div>
+                    <div class="hw-chip">
+                        <i data-lucide="activity"></i>
+                        <span>Modo Esportivo Ativo</span>
+                    </div>
+                </div>
+                <div class="hw-specs-latency-row">
+                    <div class="hw-chip latency-chip">
+                        <i data-lucide="zap"></i>
+                        <span>Latência 1.2ms</span>
+                    </div>
+                    <button type="button" class="hw-chip disconnect-chip" onclick="disconnectDevice()" title="Desconectar faixa esportiva">
+                        <i data-lucide="power"></i>
+                        <span>Desconectar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: NÍVEL DE ABAFAMENTO -->
+        <div class="section-container" id="filterSection">
+            <div class="section-header">
+                <h2 class="section-title">NÍVEL DE ABAFAMENTO</h2>
+                <span class="section-pill" id="filterModeBadge">EQUILÍBRIO</span>
+            </div>
+
+            <div class="filter-card">
+                <div class="filter-main-display">
+                    <span class="filter-percentage" id="filterPercentageDisplay">65%</span>
+                    <p class="filter-dynamic-desc" id="filterDescription">Equilíbrio perfeito entre foco e ambiente</p>
+                </div>
+
+                <!-- Real-Time Audio Damping Spectrum Visualizer -->
+                <div class="visualizer-container">
+                    <div class="visualizer-header">
+                        <span class="vis-label">Simulação Acústica em Tempo Real</span>
+                        <span class="vis-status" id="visStatus">IA ATIVA</span>
+                    </div>
+                    <canvas id="audioSpectrumCanvas" width="340" height="60"></canvas>
+                    <div class="vis-legend">
+                        <span class="legend-item"><span class="dot-in"></span> Som Ambiente Detectado</span>
+                        <span class="legend-item"><span class="dot-out"></span> Som Filtrado no Ouvido</span>
+                    </div>
+                </div>
+
+                <!-- Damping Slider -->
+                <div class="slider-box">
+                    <div class="slider-track-wrap">
+                        <input type="range" min="0" max="100" value="65" id="dampingSlider" class="custom-range" oninput="updateDamping(this.value)">
+                    </div>
+                    <div class="slider-scale-labels">
+                        <span class="scale-label left">
+                            <i data-lucide="ear"></i>
+                            Transparente (0%)
+                        </span>
+                        <span class="scale-label right">
+                            <i data-lucide="shield"></i>
+                            Isolamento Total (100%)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: MODOS DE USO (ESPORTE, ESCOLAR, AMBIENTE) -->
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">MODOS DE USO</h2>
+                <span class="section-tip">Perfis Otimizados de IA</span>
+            </div>
+
+            <div class="modes-grid">
+                <button type="button" class="mode-card active" id="modeSport" onclick="selectPresetMode('sport')">
+                    <div class="mode-icon-circle">
+                        <i data-lucide="activity" class="mode-icon"></i>
+                    </div>
+                    <span class="mode-title">Esporte</span>
+                </button>
+
+                <button type="button" class="mode-card" id="modeSchool" onclick="selectPresetMode('school')">
+                    <div class="mode-icon-circle">
+                        <i data-lucide="graduation-cap" class="mode-icon"></i>
+                    </div>
+                    <span class="mode-title">Escolar</span>
+                </button>
+
+                <button type="button" class="mode-card" id="modeAmbient" onclick="selectPresetMode('ambient')">
+                    <div class="mode-icon-circle">
+                        <i data-lucide="trees" class="mode-icon"></i>
+                    </div>
+                    <span class="mode-title">Ambiente</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: FILTRAGEM SELETIVA (SONS ESPECÍFICOS SELECIONÁVEIS) -->
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">FILTRAGEM SELETIVA</h2>
+                <span class="section-pill">Controle Frequencial</span>
+            </div>
+            <p class="section-subtitle">Escolha quais sons a IA deve permitir passar ou atenuar através dos microfones da faixa esportiva:</p>
+
+            <div class="selective-filters-list" id="selectiveFiltersList">
+                <!-- Item 1: Redução de Vento -->
+                <div class="filter-item-card active-filter" id="filterItemWind">
+                    <div class="filter-item-left">
+                        <div class="filter-type-icon">
+                            <i data-lucide="wind"></i>
+                        </div>
+                        <div class="filter-type-info">
+                            <div class="filter-title-row">
+                                <h4>Redução de Vento</h4>
+                            </div>
+                            <p>Filtra o atrito de ar e deslocamento nos microfones da faixa</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleWind" checked onchange="toggleFilterState('wind', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Item 2: Voz Humana / Fala -->
+                <div class="filter-item-card active-filter" id="filterItemVoice">
+                    <div class="filter-item-left">
+                        <div class="filter-type-icon">
+                            <i data-lucide="message-square"></i>
+                        </div>
+                        <div class="filter-type-info">
+                            <div class="filter-title-row">
+                                <h4>Voz Humana & Conversa</h4>
+                            </div>
+                            <p>Permite dialogar normalmente sem remover a faixa esportiva</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleVoice" checked onchange="toggleFilterState('voice', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Item 3: Sirenes & Alarmes de Trânsito -->
+                <div class="filter-item-card active-filter" id="filterItemSirens">
+                    <div class="filter-item-left">
+                        <div class="filter-type-icon icon-amber">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+                        <div class="filter-type-info">
+                            <div class="filter-title-row">
+                                <h4>Sirenes & Buzinas (Segurança)</h4>
+                            </div>
+                            <p>Alerta imediato para tráfego, ambulâncias e alarmes na via</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleSirens" checked onchange="toggleFilterState('sirens', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Item 4: Ruído Contínuo de Trânsito e Motores -->
+                <div class="filter-item-card" id="filterItemMotors">
+                    <div class="filter-item-left">
+                        <div class="filter-type-icon">
+                            <i data-lucide="car"></i>
+                        </div>
+                        <div class="filter-type-info">
+                            <div class="filter-title-row">
+                                <h4>Motores & Ruído de Tráfego</h4>
+                            </div>
+                            <p>Suprime roncos contínuos de veículos e motores pesados</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleMotors" checked onchange="toggleFilterState('motors', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Item 5: Teclado & Cliques de Escritório -->
+                <div class="filter-item-card" id="filterItemClicks">
+                    <div class="filter-item-left">
+                        <div class="filter-type-icon">
+                            <i data-lucide="keyboard"></i>
+                        </div>
+                        <div class="filter-type-info">
+                            <div class="filter-title-row">
+                                <h4>Cliques & Digitação</h4>
+                            </div>
+                            <p>Elimina sons repetitivos de digitação e canetas</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleClicks" onchange="toggleFilterState('clicks', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Container dinâmico para novos sons personalizados -->
+                <div id="customFiltersContainer" class="custom-filters-wrap"></div>
+            </div>
+
+            <!-- Botão para adicionar sons personalizados -->
+            <button type="button" class="btn-add-custom-sound" onclick="openAddSoundModal()">
+                <i data-lucide="plus-circle" class="btn-add-icon"></i>
+                <span>+ ADICIONAR NOVO SOM PARA FILTRAR</span>
+            </button>
+        </div>
+    </div>
+</div>

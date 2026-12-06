@@ -1,0 +1,75 @@
+<!-- MODAL 3: GUIA DE INSTALAÇÃO & ATALHO NA TELA INICIAL -->
+<div class="modal-overlay" id="installGuideModal">
+    <div class="install-guide-modal-box">
+        <div class="modal-header">
+            <div class="modal-title-wrap">
+                <i data-lucide="smartphone" class="modal-header-icon"></i>
+                <h3>Criar Atalho no Celular</h3>
+            </div>
+            <button class="close-modal-btn" onclick="closeInstallGuideModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="modal-subtitle">
+            Instale o AntSound na tela inicial para usá-lo como um app nativo em tela cheia com acesso direto e sem barras de navegador.
+        </p>
+
+        <div class="guide-tabs">
+            <button type="button" class="guide-tab-btn active" id="guideTabAndroid" onclick="switchGuideTab('android')">
+                <i data-lucide="smartphone"></i>
+                <span>Android (Chrome)</span>
+            </button>
+            <button type="button" class="guide-tab-btn" id="guideTabIos" onclick="switchGuideTab('ios')">
+                <i data-lucide="apple"></i>
+                <span>iPhone (Safari)</span>
+            </button>
+        </div>
+
+        <div class="guide-content" id="guideContentAndroid">
+            <div class="guide-step">
+                <span class="guide-step-num">1</span>
+                <div class="guide-step-text">
+                    No Chrome, toque no menu de <strong>3 pontinhos (⋮)</strong> no canto superior direito.
+                </div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-step-num">2</span>
+                <div class="guide-step-text">
+                    Toque na opção <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
+                </div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-step-num">3</span>
+                <div class="guide-step-text">
+                    Toque em <strong>"Instalar"</strong>. O ícone oficial do AntSound será criado na sua tela inicial!
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-content" id="guideContentIos" style="display: none;">
+            <div class="guide-step">
+                <span class="guide-step-num">1</span>
+                <div class="guide-step-text">
+                    No Safari, toque no botão <strong>Compartilhar (quadrado com seta ⬆️)</strong> na barra inferior.
+                </div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-step-num">2</span>
+                <div class="guide-step-text">
+                    Role para baixo na lista e selecione <strong>"Adicionar à Tela de Início"</strong>.
+                </div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-step-num">3</span>
+                <div class="guide-step-text">
+                    Toque em <strong>"Adicionar"</strong> no canto superior direito para concluir.
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="closeInstallGuideModal()" style="margin-top: 6px; width: 100%;">
+            <span>ENTENDI, VOU CRIAR O ATALHO</span>
+        </button>
+    </div>
+</div>

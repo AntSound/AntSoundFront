@@ -1,0 +1,435 @@
+/* ==========================================================================
+   MODAIS GLOBAIS: RADAR BLUETOOTH, ADICIONAR SOM E GUIA PWA
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    animation: fadeInModal 0.25s ease-out;
+}
+.modal-overlay.active {
+    display: flex;
+}
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-pure);
+}
+.close-modal-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.close-modal-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+.modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.modal-header-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+.modal-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Modal 1: Radar Bluetooth */
+.radar-modal-box {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(18, 22, 30, 0.95);
+    border: 1px solid var(--card-border-active);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(116, 220, 18, 0.15);
+    position: relative;
+}
+
+.loading-state-viewport {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 18px;
+}
+.spinner-core {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid rgba(116, 220, 18, 0.12);
+    border-top-color: var(--primary);
+    border-right-color: var(--primary);
+    animation: spinLoader 1.1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    box-shadow: 0 0 16px rgba(116, 220, 18, 0.25);
+}
+@keyframes spinLoader {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.spinner-center-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(116, 220, 18, 0.08);
+    border: 1px solid rgba(116, 220, 18, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    animation: pulseIcon 1.8s ease-in-out infinite alternate;
+}
+@keyframes pulseIcon {
+    0% { transform: scale(0.94); opacity: 0.8; }
+    100% { transform: scale(1.06); opacity: 1; box-shadow: 0 0 18px var(--primary-glow); }
+}
+.spinner-bt-icon {
+    width: 24px;
+    height: 24px;
+}
+.radar-status-msg {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    min-height: 20px;
+    margin-bottom: 16px;
+}
+
+.discovered-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border-active);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    animation: fadeInModal 0.4s ease-out;
+}
+.disc-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.disc-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--primary);
+}
+.disc-texts h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+.disc-tech {
+    font-size: 10px;
+    color: var(--primary);
+    display: block;
+}
+.disc-signal {
+    font-size: 10px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.disc-signal i {
+    width: 11px;
+    height: 11px;
+}
+
+.btn-pair-device {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 12px var(--primary-glow);
+    transition: var(--transition-smooth);
+}
+.btn-pair-device:hover {
+    background: var(--primary-bright);
+    transform: scale(1.04);
+}
+
+.connecting-progress {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+.progress-step-text {
+    font-size: 11px;
+    color: var(--primary);
+    text-align: center;
+}
+
+/* Modal 2: Adicionar Novo Som */
+.custom-sound-modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(16, 20, 28, 0.96);
+    border: 1px solid var(--card-border-active);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(116, 220, 18, 0.15);
+    position: relative;
+}
+.sound-suggestions-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+.suggestions-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.suggestions-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.sug-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-title);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.sug-chip:hover {
+    background: rgba(116, 220, 18, 0.15);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.sound-action-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.action-choice-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+.action-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.action-choice-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    color: var(--text-title);
+}
+.action-choice-btn i {
+    width: 20px;
+    height: 20px;
+}
+.action-btn-title {
+    font-size: 12px;
+    font-weight: 700;
+}
+.action-btn-sub {
+    font-size: 10px;
+    color: var(--text-dim);
+    line-height: 1.2;
+}
+.action-choice-btn.active-block {
+    background: rgba(116, 220, 18, 0.12);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 15px rgba(116, 220, 18, 0.2);
+}
+.action-choice-btn.active-pass {
+    background: rgba(0, 210, 255, 0.12);
+    border-color: var(--cyan-accent);
+    color: var(--cyan-accent);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+}
+.slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sensitivity-val {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+/* Modal 3: Guia de Instalação PWA */
+.install-guide-modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(16, 20, 28, 0.97);
+    border: 1px solid var(--card-border-active);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(116, 220, 18, 0.15);
+    position: relative;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.guide-tabs {
+    display: flex;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+}
+.guide-tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.guide-tab-btn i {
+    width: 14px;
+    height: 14px;
+}
+.guide-tab-btn.active {
+    background: var(--primary);
+    color: #000;
+}
+.guide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.guide-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+.guide-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-subtle);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.guide-step-text {
+    font-size: 13px;
+    color: var(--text-title);
+    line-height: 1.4;
+}
+.guide-step-text strong {
+    color: var(--text-pure);
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntSound - Monitor Acústico WebSocket em Tempo Real</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --bar-blue: #2b7bba;
+      --green: #238636;
+      --red: #da3633;
+      --yellow: #d29922;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #21262d;
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .dot.connected {
+      background: #3fb950;
+      box-shadow: 0 0 8px #3fb950;
+    }
+
+    .status-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-value.passar { color: #3fb950; }
+    .card-value.filtrar { color: #f85149; }
+    .card-value.atenuar { color: #e3b341; }
+
+    /* Painel de Medidores Acústicos */
+    .medidores-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .medidores-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .gauge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gauge-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gauge-label {
+      font-size: 0.95rem;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .gauge-bar-bg {
+      height: 18px;
+      background: #21262d;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #30363d;
+      position: relative;
+    }
+
+    .gauge-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1f6feb, #58a6ff);
+      width: 0%;
+      transition: width 0.15s ease-out;
+      border-radius: 3px;
+    }
+
+    .gauge-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Espectrograma Canvas */
+    .spec-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 200px;
+      background: #000;
+      border-radius: 4px;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>AntSound</h1>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">WebSocket Real-Time Monitor</span>
+      </div>
+      <div class="badge">
+        <span class="dot" id="ws-dot"></span>
+        <span id="ws-status">Desconectado</span>
+      </div>
+    </header>
+
+    <div class="status-panel">
+      <div class="card">
+        <div class="card-label">Classe Predita</div>
+        <div class="card-value" id="val-classe">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Decisão do Filtro</div>
+        <div class="card-value" id="val-acao">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Voz Humana</div>
+        <div class="card-value" id="val-voz">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Tempo Decorrido</div>
+        <div class="card-value" id="val-tempo">0.0s</div>
+      </div>
+    </div>
+
+    <!-- Medidores Acústicos Exatos da Imagem -->
+    <div class="medidores-card">
+      <div class="medidores-title">
+        <span>Descritores Acústicos em Tempo Real</span>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Atualização contínua via WebSocket</span>
+      </div>
+      <div class="gauge-list">
+        <!-- ZCR -->
+        <div class="gauge-row">
+          <div class="gauge-label">ZCR</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-zcr"></div></div>
+          <div class="gauge-value" id="num-zcr">0.000</div>
+        </div>
+
+        <!-- Planicidade -->
+        <div class="gauge-row">
+          <div class="gauge-label">Planicidade</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-plan"></div></div>
+          <div class="gauge-value" id="num-plan">0.000</div>
+        </div>
+
+        <!-- Fundamental f0 (Hz) -->
+        <div class="gauge-row">
+          <div class="gauge-label">Fundamental f0 (Hz)</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-f0"></div></div>
+          <div class="gauge-value" id="num-f0">0.0 Hz</div>
+        </div>
+
+        <!-- Harmonicidade -->
+        <div class="gauge-row">
+          <div class="gauge-label">Harmonicidade</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-harm"></div></div>
+          <div class="gauge-value" id="num-harm">0.00</div>
+        </div>
+
+        <!-- Centroide Espectral -->
+        <div class="gauge-row">
+          <div class="gauge-label">Centroide Espectral</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-centroide"></div></div>
+          <div class="gauge-value" id="num-centroide">0 Hz</div>
+        </div>
+
+        <!-- RMS (dBFS / 100) -->
+        <div class="gauge-row">
+          <div class="gauge-label">RMS (dBFS / 100)</div>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="bar-rms"></div></div>
+          <div class="gauge-value" id="num-rms">-100.0 dBFS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waterfall Espectrograma -->
+    <div class="spec-card">
+      <div class="card-label">Espectrograma Contínuo (Waterfall dBFS)</div>
+      <canvas id="specCanvas" width="800" height="200"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const wsDot = document.getElementById("ws-dot");
+    const wsStatus = document.getElementById("ws-status");
+    const valClasse = document.getElementById("val-classe");
+    const valAcao = document.getElementById("val-acao");
+    const valVoz = document.getElementById("val-voz");
+    const valTempo = document.getElementById("val-tempo");
+
+    const barZcr = document.getElementById("bar-zcr");
+    const numZcr = document.getElementById("num-zcr");
+    const barPlan = document.getElementById("bar-plan");
+    const numPlan = document.getElementById("num-plan");
+    const barF0 = document.getElementById("bar-f0");
+    const numF0 = document.getElementById("num-f0");
+    const barHarm = document.getElementById("bar-harm");
+    const numHarm = document.getElementById("num-harm");
+    const barCentroide = document.getElementById("bar-centroide");
+    const numCentroide = document.getElementById("num-centroide");
+    const barRms = document.getElementById("bar-rms");
+    const numRms = document.getElementById("num-rms");
+
+    const canvas = document.getElementById("specCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Conecta ao servidor WebSocket
+    function conectar() {
+      const url = "ws://localhost:8765";
+      const ws = new WebSocket(url);
+
+      ws.onopen = () => {
+        wsDot.classList.add("connected");
+        wsStatus.textContent = "Conectado (ws://localhost:8765)";
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.tipo === "atualizacao_passo") {
+            atualizarInterface(msg);
+          }
+        } catch (e) {
+          console.error("Erro ao decodificar JSON:", e);
+        }
+      };
+
+      ws.onclose = () => {
+        wsDot.classList.remove("connected");
+        wsStatus.textContent = "Desconectado (Reconectando...)";
+        setTimeout(conectar, 2000);
+      };
+
+      ws.onerror = () => {
+        ws.close();
+      };
+    }
+
+    function atualizarInterface(dados) {
+      valTempo.textContent = `${dados.tempo_s.toFixed(1)}s`;
+      valClasse.textContent = dados.status.classe || "desconhecido";
+      valVoz.textContent = dados.status.tem_voz ? "SIM" : "NÃO";
+
+      const acao = dados.status.acao || "passar";
+      valAcao.textContent = acao.toUpperCase();
+      valAcao.className = `card-value ${acao}`;
+
+      if (dados.medidores) {
+        const reais = dados.medidores.valores_reais;
+        const norm = dados.medidores.normalizados;
+
+        // ZCR
+        barZcr.style.width = `${Math.min(Math.max(norm.zcr_norm * 100, 0), 100)}%`;
+        numZcr.textContent = reais.zcr.toFixed(3);
+
+        // Planicidade
+        barPlan.style.width = `${Math.min(Math.max(norm.planicidade_norm * 100, 0), 100)}%`;
+        numPlan.textContent = reais.planicidade.toFixed(3);
+
+        // f0
+        barF0.style.width = `${Math.min(Math.max(norm.f0_norm * 100, 0), 100)}%`;
+        numF0.textContent = `${reais.f0_hz.toFixed(1)} Hz`;
+
+        // Harmonicidade
+        barHarm.style.width = `${Math.min(Math.max(norm.harmonicidade_norm * 100, 0), 100)}%`;
+        numHarm.textContent = reais.harmonicidade.toFixed(2);
+
+        // Centroide
+        barCentroide.style.width = `${Math.min(Math.max(norm.centroide_norm * 100, 0), 100)}%`;
+        numCentroide.textContent = `${Math.round(reais.centroide_hz)} Hz`;
+
+        // RMS dBFS (norm varia de -1.0 a 0.0 -> porcentagem positiva 0% a 100%)
+        const percRms = Math.min(Math.max((norm.rms_dbfs_100 + 1.0) * 100, 0), 100);
+        barRms.style.width = `${percRms}%`;
+        numRms.textContent = `${reais.rms_dbfs.toFixed(1)} dBFS`;
+      }
+
+      // Desenho do espectrograma waterfall
+      if (dados.espectro_coluna && dados.espectro_coluna.length > 0) {
+        desenharWaterfall(dados.espectro_coluna);
+      }
+    }
+
+    // Mapa de cores: Oposto ao verde (Magenta/Púrpura profundo no silêncio) -> Verde Vibrante/Neon nos picos
+    function mapaVerdePicos(dbfs) {
+      // Normaliza de [-80 dBFS .. 0 dBFS] para [0 .. 1]
+      const t = Math.min(Math.max((dbfs + 80.0) / 80.0, 0.0), 1.0);
+
+      // Pontos de controle da escala (t, r, g, b)
+      // 0.0 -> #100018 (Magenta quase preto)
+      // 0.3 -> #450338 (Magenta/Púrpura)
+      // 0.6 -> #214032 (Verde-petróleo intermediário)
+      // 0.85 -> #2ecc71 (Verde esmeralda brilhante)
+      // 1.0 -> #39ff14 (Verde limão elétrico no pico)
+      let r, g, b;
+      if (t < 0.3) {
+        const u = t / 0.3;
+        r = Math.floor(16 + u * (69 - 16));
+        g = Math.floor(0 + u * (3 - 0));
+        b = Math.floor(24 + u * (56 - 24));
+      } else if (t < 0.6) {
+        const u = (t - 0.3) / 0.3;
+        r = Math.floor(69 - u * (69 - 33));
+        g = Math.floor(3 + u * (64 - 3));
+        b = Math.floor(56 - u * (56 - 50));
+      } else if (t < 0.85) {
+        const u = (t - 0.6) / 0.25;
+        r = Math.floor(33 + u * (46 - 33));
+        g = Math.floor(64 + u * (204 - 64));
+        b = Math.floor(50 - u * (50 - 113));
+      } else {
+        const u = (t - 0.85) / 0.15;
+        r = Math.floor(46 + u * (57 - 46));
+        g = Math.floor(204 + u * (255 - 204));
+        b = Math.floor(113 - u * (113 - 20));
+      }
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function desenharWaterfall(coluna) {
+      const w = canvas.width;
+      const h = canvas.height;
+      // Desloca imagem existente 2 pixels para a esquerda
+      const imgData = ctx.getImageData(2, 0, w - 2, h);
+      ctx.putImageData(imgData, 0, 0);
+
+      const n = coluna.length;
+      for (let i = 0; i < n; i++) {
+        const y = h - 1 - Math.floor((i / n) * h);
+        ctx.fillStyle = mapaVerdePicos(coluna[i]);
+        ctx.fillRect(w - 2, y, 2, 2);
+      }
+    }
+
+    conectar();
+  </script>
+</body>
+</html>

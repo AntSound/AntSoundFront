@@ -1,0 +1,59 @@
+<!-- TAB 2: STATUS (MÉTRICAS & ESPECTRO SONORO) -->
+<div class="tab-view" id="tabStatus">
+    <header class="app-header-simple">
+        <h2>Métricas & Status da IA</h2>
+        <p>Telemetria ao vivo do microprocessador</p>
+    </header>
+
+    <div class="content-scrollable">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="gauge" class="stat-icon"></i>
+                    <span>Decibéis do Local</span>
+                </div>
+                <div class="stat-value" id="statusDbVal">54 dB</div>
+                <span class="stat-sub">Ambiente Moderado</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="battery" class="stat-icon"></i>
+                    <span>Saúde da Bateria</span>
+                </div>
+                <div class="stat-value">100%</div>
+                <span class="stat-sub">12 ciclos realizados</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="shield-check" class="stat-icon"></i>
+                    <span>Proteção Acústica</span>
+                </div>
+                <div class="stat-value">Ativa</div>
+                <span class="stat-sub">Limite máx: 82 dB</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="clock" class="stat-icon"></i>
+                    <span>Tempo de Uso Hoje</span>
+                </div>
+                <div class="stat-value">3h 45m</div>
+                <span class="stat-sub">Consumo: 16%</span>
+            </div>
+        </div>
+
+        <div class="live-eq-card">
+            <h3>Espectro de Frequências (20Hz - 20kHz)</h3>
+            <div class="eq-bars-container" id="eqBarsLive">
+                <!-- Equalizer spectrum bars -->
+            </div>
+            <div class="eq-labels">
+                <span>Sub-Grave</span>
+                <span>Médios</span>
+                <span>Agudos</span>
+            </div>
+        </div>
+    </div>
+</div>

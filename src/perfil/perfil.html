@@ -1,0 +1,43 @@
+<!-- TAB 4: PERFIL (USUÁRIO JOÃO SILVA) -->
+<div class="tab-view" id="tabPerfil">
+    <header class="app-header-simple">
+        <h2>Perfil do Usuário</h2>
+        <p>Conta e dispositivo pareado</p>
+    </header>
+
+    <div class="content-scrollable">
+        <div class="profile-card">
+            <div class="avatar-large">JS</div>
+            <h3 id="profileNameDisplay">João Silva</h3>
+            <span class="profile-badge">Usuário AntSound Pro</span>
+            <span class="profile-email">joao.silva@antsound.io</span>
+        </div>
+
+        <div class="stats-summary-card">
+            <h4>Resumo Semanal de Filtragem</h4>
+            <div class="summary-row">
+                <span>Ruídos Nocivos Bloqueados:</span>
+                <strong>3.240 eventos</strong>
+            </div>
+            <div class="summary-row">
+                <span>Fadiga Auditiva Evitada:</span>
+                <strong>~65% de alívio</strong>
+            </div>
+            <div class="summary-row">
+                <span>Modo mais utilizado:</span>
+                <strong>Esporte (42%)</strong>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <button class="btn-secondary" onclick="exportSoundProfile()">
+                <i data-lucide="share-2"></i>
+                <span>Exportar Perfil Sonoro</span>
+            </button>
+            <button class="btn-logout" onclick="logoutToAuthScreen()">
+                <i data-lucide="log-out"></i>
+                <span>Sair da Conta & Desconectar</span>
+            </button>
+        </div>
+    </div>
+</div>

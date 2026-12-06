@@ -1,0 +1,64 @@
+<!-- SCREEN 1: AUTHENTICATION (LOGIN & CADASTRO) -->
+<section class="screen auth-screen active" id="authScreen">
+    <div class="login-container auth-card">
+        <!-- Animated Waveform Logo -->
+        <div class="logo-wrap">
+            <div class="logo-glow"></div>
+            <div class="waveform" id="authWaveform">
+                <!-- Equalizer bars dynamically populated by JavaScript -->
+            </div>
+            <div class="logo-brand">
+                <span class="ant">Ant</span><span class="sound">Sound</span>
+            </div>
+        </div>
+
+        <h1 id="authHeading">Bem-vindo ao AntSound</h1>
+        <p class="subtitle" id="authSubtitle">Sua performance, seu som, sua faixa.</p>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form active" onsubmit="handleLoginSubmit(event)">
+            <div class="input-group">
+                <label for="loginEmail">E-mail</label>
+                <input type="email" id="loginEmail" placeholder="nome@exemplo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="loginPassword">Senha</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+
+            <div class="options">
+                <label class="remember-me">
+                    <input type="checkbox" id="rememberMe"> Lembrar-me
+                </label>
+                <a href="#" class="forgot-password" onclick="handleForgotPassword(event)">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginSubmitBtn">ENTRAR</button>
+        </form>
+
+        <!-- CADASTRO FORM -->
+        <form id="cadastroForm" class="auth-form" onsubmit="handleCadastroSubmit(event)">
+            <div class="input-group">
+                <label for="cadName">Nome Completo</label>
+                <input type="text" id="cadName" placeholder="Seu nome completo" required>
+            </div>
+
+            <div class="input-group">
+                <label for="cadEmail">E-mail</label>
+                <input type="email" id="cadEmail" placeholder="nome@exemplo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="cadPassword">Criar Senha</label>
+                <input type="password" id="cadPassword" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login" id="cadSubmitBtn">CRIAR CONTA</button>
+        </form>
+
+        <p class="signup-text" id="authSwitchText">
+            Ainda sem conta? <a href="#" onclick="toggleAuthMode(event, 'cadastro')">Faça seu cadastro</a>
+        </p>
+    </div>
+</section>
